@@ -1,0 +1,3 @@
+engine-v1.glb: engine model (c) SampleSize_1, https://github.com/SampleSize1/Engine-Atlas
+Licensed CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes: simplified and recompressed for mobile; colours are applied by this app.

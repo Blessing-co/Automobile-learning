@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import ModelViewer from './ModelViewer.jsx';
+import EngineCard from './EngineCard.jsx';
+import { enginePartMeshes } from './engineParts.js';
 import { parts, categories } from './data.js';
 import { vehicleViews, partModels } from './models.js';
 
@@ -30,10 +32,13 @@ export default function VehicleLab({ onExplore, onStudied, studied }) {
     : related[view] || (category === 'all' ? categories.flatMap(c => c.ids) : categories.find(c => c.id === category).ids);
   const list = ids.map(byId).filter(p => p && (p.name + ' ' + p.local).toLowerCase().includes(q));
   const part = selected && byId(selected);
-  const model = part ? partModels[part.id] : view === 'parts' ? null : vehicleViews[view][variant];
+  const model = part ? partModels[part.id] : vehicleViews[view]?.[variant] ?? null;
+  // The engine view and the parts it contains share one saved file.
+  const onEngine = part ? Boolean(enginePartMeshes[part.id]) : view === 'engine';
   const toTop = () => document.getElementById('viewer-top')?.scrollIntoView({ behavior: 'smooth' });
 
-  const open = id => { setSelected(id); setTab(0); onExplore(id); toTop(); };
+  const choose = id => { setSelected(id); setTab(0); onExplore(id); };
+  const open = id => { choose(id); toTop(); };
   const openView = v => { setView(v); setVariant(0); setSelected(null); setQuery(''); };
   const step = n => {
     const i = list.findIndex(p => p.id === selected);
@@ -47,8 +52,8 @@ export default function VehicleLab({ onExplore, onStudied, studied }) {
 
     {(view !== 'parts' || part) && <div className="vehicle-grid">
       <div>
-        {!part && vehicleViews[view]?.length > 1 && <div className="chips">{vehicleViews[view].map((v,i) => <button key={v.id} className={variant === i ? 'selected' : ''} onClick={() => setVariant(i)}>{v.title}</button>)}</div>}
-        <ModelViewer model={model}/>
+        {!onEngine && !part && vehicleViews[view]?.length > 1 && <div className="chips">{vehicleViews[view].map((v,i) => <button key={v.id} className={variant === i ? 'selected' : ''} onClick={() => setVariant(i)}>{v.title}</button>)}</div>}
+        {onEngine ? <EngineCard selected={part?.id} onPick={choose}/> : <ModelViewer model={model}/>}
         {part && <div className="stepper">
           <button onClick={() => step(-1)}>← Previous</button>
           {view !== 'parts' && <button onClick={() => setSelected(null)}>Back to {view === 'exterior' ? 'car' : view}</button>}
@@ -67,6 +72,6 @@ export default function VehicleLab({ onExplore, onStudied, studied }) {
 
     <div className="section-title"><div><h2>Parts</h2><p>{list.length} shown</p></div><input className="search-input" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search all parts…"/></div>
     {view === 'parts' && !q && <div className="chips">{[{id:'all',name:'All'}, ...categories].map(c => <button key={c.id} className={category === c.id ? 'selected' : ''} onClick={() => { setCategory(c.id); setSelected(null); }}>{c.name}</button>)}</div>}
-    <div className="parts-grid">{list.map(p => <button key={p.id} onClick={() => open(p.id)} className={'part-row ' + (p.id === selected ? 'chosen' : '')}><span><b>{p.name}</b><small>{p.local}</small></span><span>{studied.includes('part-' + p.id) ? '✓' : '3D →'}</span></button>)}</div>
+    <div className="parts-grid">{list.map(p => <button key={p.id} onClick={() => open(p.id)} className={'part-row ' + (p.id === selected ? 'chosen' : '')}><span><b>{p.name}</b><small>{p.local}</small></span><span>{studied.includes('part-' + p.id) ? '✓' : enginePartMeshes[p.id] ? 'Saved 3D →' : '3D →'}</span></button>)}</div>
   </>;
 }
