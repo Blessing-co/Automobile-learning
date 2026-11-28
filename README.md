@@ -11,7 +11,7 @@ A lightweight, installable, mobile-first automobile engineering learning app.
 ## Architecture
 - `index.html`: application shell and metadata
 - `src/index.css`: styles and layouts
-- `src/App.jsx`: pages and navigation; `src/ModelViewer.jsx`: 3D viewer; `src/models.js`: which Sketchfab model each view and part uses
+- `src/App.jsx`: pages and navigation; `src/ModelViewer.jsx`: 3D viewer; `src/VehicleLab.jsx`: vehicle laboratory; `src/models.js`: which Sketchfab model each view and part uses
 - `src/data.js`: component and vehicle-system learning content
 - `public/`: PWA manifest, icon and offline service worker
 

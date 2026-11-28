@@ -8,6 +8,14 @@
 .viewer-empty{min-height:300px;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;color:#dbe7f6;font-size:13px}
 .viewer-note{margin:0;padding:9px 15px;font-size:11px;color:#b8c7da}
 .hero-art{display:block;align-self:center;font-size:inherit;filter:none;min-width:0}.hero-art .viewer-stage{height:260px}
-.variant-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.variant-tabs button{border:1px solid #dce4ee;background:#fff;border-radius:20px;padding:6px 11px;font-size:11px;cursor:pointer}.variant-tabs button.selected{background:#1769e0;color:#fff;border-color:#1769e0}
 @media(max-width:700px){.hero-art{display:block}.viewer-stage{height:340px}.hero-art .viewer-stage{height:220px}}
 #viewer-top{scroll-margin-top:80px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}
+.chips button{flex:0 0 auto;border:1px solid #dce4ee;background:#fff;color:#526176;border-radius:20px;padding:7px 12px;font-size:12px;cursor:pointer}
+.chips button.selected{background:#1769e0;color:#fff;border-color:#1769e0}
+.info-tabs{margin:14px 0 0}
+.stepper{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+.stepper button{border:1px solid #dce4ee;background:#fff;border-radius:9px;padding:9px 12px;font-size:12px;cursor:pointer}
+.viewer-poster{width:100%;height:100%;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;padding:18px;color:#fff;font:inherit;background:#111827 center/contain no-repeat}
+.viewer-poster b{background:#1769e0;padding:11px 18px;border-radius:10px}
+.viewer-poster span{font-size:11px;background:#000a;padding:4px 9px;border-radius:12px}
