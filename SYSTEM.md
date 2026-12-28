@@ -1,6 +1,6 @@
 # SYSTEM — AutoLab Automobile Engineering Academy
 
-Read the shared engineering standards in Oboafo's `ARCHITECTURE.md`, `UI_UX.md` and `SECURITY.md` when available. Apply the following project-specific constraints.
+Read this repository's root `AGENTS.md`, `ARCHITECTURE.md`, `UI_UX.md`, `SECURITY.md` and this `SYSTEM.md` before editing. Apply the following project-specific constraints.
 
 - Purpose: mobile-first automobile engineering learning app using Kia Sportage as a reference vehicle.
 - Stack: React 19, Vite, Tailwind CSS 4, localStorage progress, PWA assets/service worker, Sketchfab 3D embeds.
